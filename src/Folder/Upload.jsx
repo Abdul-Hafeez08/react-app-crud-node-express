@@ -20,7 +20,7 @@ function Upload() {
 
     const getUsers = async () => {
         try {
-            const res = await axios.get("http://localhost:4000/users");
+            const res = await axios.get("https://api-user-crud-tp5n.onrender.com/users");
             setUsers(res.data);
         } catch (error) {
             toast.error("Failed to load users");
@@ -61,7 +61,7 @@ function Upload() {
             if (editId) {
 
                 await axios.put(
-                    `http://localhost:4000/updateuser/${editId}`,
+                    `https://api-user-crud-tp5n.onrender.com/updateuser/${editId}`,
                     formData
                 );
 
@@ -70,7 +70,7 @@ function Upload() {
             } else {
 
                 await axios.post(
-                    "http://localhost:4000/adduser",
+                    "https://api-user-crud-tp5n.onrender.com/adduser",
                     formData
                 );
 
@@ -110,7 +110,7 @@ function Upload() {
                 try {
 
                     await axios.delete(
-                        `http://localhost:4000/deleteuser/${id}`
+                        `https://api-user-crud-tp5n.onrender.com/deleteuser/${id}`
                     );
 
                     toast.success("User deleted");
@@ -136,7 +136,7 @@ function Upload() {
 
     return (
 
-        <div className="min-h-screen bg-gradient-to-br from-sky-100 via-indigo-50 to-purple-100 p-6">
+        <div className="min-h-screen bg-linear-to-br from-sky-100 via-indigo-50 to-purple-100 p-6">
 
             <Toaster position="top-right" />
 
@@ -168,87 +168,88 @@ function Upload() {
                 </div>
 
                 {/* Form */}
-
                 {showForm && (
                     <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50">
-
                         <div className="w-full max-w-xl bg-white rounded-3xl shadow-2xl p-8">
 
-                            <div className="py-3 max-w-xl mx-auto bg-white/80 backdrop-blur-lg border border-white rounded-3xl shadow-2xl p-8 mb-10">
+                            <div className="py-3 bg-white/80 backdrop-blur-lg border border-white rounded-3xl shadow-2xl p-8 flex flex-col gap-2.5">
 
-                                <h2 className="text-2xl font-bold text-center text-slate-700 mb-6">
+                                <h2 className="text-2xl font-bold text-center text-slate-700">
                                     {editId ? "Update User" : "Add User"}
                                 </h2>
 
                                 {/* Name */}
+                                <div>
+                                    <input
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
+                                        placeholder="Enter Name"
+                                        className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                                    />
 
-                                <input
-                                    value={name}
-                                    onChange={(e) => setName(e.target.value)}
-                                    placeholder="Enter Name"
-                                    className="w-full p-3 mb-1 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                                />
-
-                                {errors.name && (
-                                    <p className="text-red-500 text-sm mb-3">{errors.name}</p>
-                                )}
+                                    {errors.name && (
+                                        <p className="text-red-500 text-sm">{errors.name}</p>
+                                    )}
+                                </div>
 
                                 {/* Age */}
+                                <div>
+                                    <input
+                                        value={age}
+                                        onChange={(e) => setAge(e.target.value)}
+                                        placeholder="Enter Age"
+                                        className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                                    />
 
-                                <input
-                                    value={age}
-                                    onChange={(e) => setAge(e.target.value)}
-                                    placeholder="Enter Age"
-                                    className="w-full p-3 mb-1 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                                />
-
-                                {errors.age && (
-                                    <p className="text-red-500 text-sm mb-3">{errors.age}</p>
-                                )}
+                                    {errors.age && (
+                                        <p className="text-red-500 text-sm">{errors.age}</p>
+                                    )}
+                                </div>
 
                                 {/* Email */}
+                                <div>
+                                    <input
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        placeholder="Enter Email"
+                                        className="w-full p-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                                    />
 
-                                <input
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    placeholder="Enter Email"
-                                    className="w-full p-3 mb-1 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                                />
-
-                                {errors.email && (
-                                    <p className="text-red-500 text-sm mb-3">{errors.email}</p>
-                                )}
+                                    {errors.email && (
+                                        <p className="text-red-500 text-sm">{errors.email}</p>
+                                    )}
+                                </div>
 
                                 {/* File */}
+                                <div>
+                                    <input
+                                        type="file"
+                                        onChange={(e) => setImage(e.target.files[0])}
+                                        className="w-full p-2
+                        file:mr-4 file:py-2 file:px-5
+                        file:rounded-xl file:border-0
+                        file:bg-indigo-600 file:text-white
+                        file:font-semibold
+                        hover:file:bg-indigo-700
+                        cursor-pointer"
+                                    />
 
-                                <input
-                                    type="file"
-                                    onChange={(e) => setImage(e.target.files[0])}
-                                    className="w-full p-2 mb-1 
-    file:mr-4 file:py-2 file:px-5 
-    file:rounded-xl file:border-0 
-    file:bg-indigo-600 file:text-white 
-    file:font-semibold 
-    hover:file:bg-indigo-700 
-    cursor-pointer"
-                                />
-
-                                {errors.image && (
-                                    <p className="text-red-500 text-sm mb-3">{errors.image}</p>
-                                )}
+                                    {errors.image && (
+                                        <p className="text-red-500 text-sm">{errors.image}</p>
+                                    )}
+                                </div>
 
                                 {/* Preview */}
-
                                 {image && (
                                     <img
                                         src={URL.createObjectURL(image)}
-                                        alt=""
-                                        className="w-24 h-24 rounded-full object-cover mx-auto border-4 border-indigo-200 shadow-md my-4"
+                                        alt="Preview"
+                                        className="w-24 h-24 rounded-full object-cover mx-auto border-4 border-indigo-200 shadow-md"
                                     />
                                 )}
 
-                                <div className="flex gap-4 mt-6">
-
+                                {/* Buttons */}
+                                <div className="flex gap-4">
                                     <button
                                         onClick={saveUser}
                                         disabled={loading}
@@ -263,13 +264,11 @@ function Upload() {
                                     >
                                         Cancel
                                     </button>
-
                                 </div>
 
                             </div>
                         </div>
                     </div>
-                    //2 div
                 )}
 
                 {/* Users */}
@@ -287,7 +286,7 @@ function Upload() {
 
                                 {/* Top Gradient */}
 
-                                <div className="h-24 bg-gradient-to-r from-indigo-500 via-sky-400 to-cyan-400"></div>
+                                <div className="h-24 bg-linear-to-r from-indigo-500 via-sky-400 to-cyan-400"></div>
 
                                 {/* Image */}
 
